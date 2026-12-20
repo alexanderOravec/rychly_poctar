@@ -1,4 +1,4 @@
-# Rýchly počtár V4
+# Rýchly počtár V6
 
 ## Spustenie
 1. Nainštaluj Node.js 22 LTS.
