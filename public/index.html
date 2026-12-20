@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="sk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Rýchly počtár · v5</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="app">
+    <header>
+      <div class="logo">⚡ RÝCHLY POČTÁR</div>
+      <p>Otestuj svoju rýchlosť a presnosť!</p>
+    </header>
+
+    <section id="home-screen" class="panel">
+      <nav class="tabs">
+        <button type="button" class="tab active" data-tab="play-tab">Hrať</button>
+        <button type="button" class="tab" data-tab="leaderboard-tab">Leaderboard</button>
+      </nav>
+
+      <div id="play-tab" class="tab-content">
+        <h1>Pripravený na výzvu?</h1>
+        <p>10 levelov · 5 príkladov v každom · 1 000 bodov za príklad</p>
+
+        <label for="nickname">Prezývka hráča</label>
+        <input id="nickname" maxlength="16" placeholder="Napr. Matko123" autocomplete="nickname">
+
+        <button type="button" id="start-btn">Prihlásiť sa</button>
+        <button type="button" id="resume-btn" class="secondary hidden">▶ Pokračovať v rozhranej hre</button>
+
+        <p id="login-message" class="hint" aria-live="polite">Zadaj svoju prezývku. Použi rovnaké meno, ak už máš účet.</p>
+
+        <div id="level-picker" class="hidden">
+          <div class="level-picker-header">
+            <div>
+              <h2>Vyber si level</h2>
+              <p class="muted">Pri každom leveli vidíš svoje doteraz najvyššie skóre.</p>
+            </div>
+            <div class="total-badge" id="player-total-badge">Celkové skóre: 0 bodov</div>
+          </div>
+          <div id="level-options" class="level-grid"></div>
+        </div>
+      </div>
+
+      <div id="leaderboard-tab" class="tab-content hidden">
+        <h1>🏆 Rebríček hráčov</h1>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>#</th>
+                <th>Prezývka</th>
+                <th>Celkové skóre</th>
+              </tr>
+            </thead>
+            <tbody id="home-leaderboard"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section id="game-screen" class="panel hidden">
+      <div class="stats">
+        <span id="level-label"></span>
+        <span id="question-label"></span>
+        <span>Hráč: <b id="player-label"></b></span>
+      </div>
+
+      <div class="game-top-actions">
+        <button type="button" id="game-home-btn" class="secondary home-btn" aria-label="Domov">
+          <span class="home-icon" aria-hidden="true">⌂</span>
+          <span>Domov</span>
+        </button>
+      </div>
+
+      <div class="timer-panel">
+        <div>
+          <span class="muted">ČAS NA PRÍKLAD</span>
+          <strong id="timer">15.00 s</strong>
+        </div>
+        <div class="timer-track">
+          <div id="timer-fill"></div>
+        </div>
+      </div>
+
+      <div class="operation-name" id="operation-name"></div>
+      <div class="question" id="question"></div>
+
+      <form id="answer-form">
+        <div class="answer-input-wrap">
+          <input
+            id="answer"
+            type="text"
+            inputmode="decimal"
+            autocomplete="off"
+            spellcheck="false"
+            placeholder="Tvoja odpoveď"
+            aria-label="Tvoja odpoveď"
+            required
+          >
+          <button
+            type="button"
+            id="clear-answer-btn"
+            class="clear-btn"
+            aria-label="Vymazať odpoveď"
+            title="Vymazať odpoveď"
+          >×</button>
+        </div>
+        <button type="submit">Potvrdiť</button>
+      </form>
+
+      <p id="feedback" aria-live="polite"></p>
+
+      <div class="game-bottom">
+        <span id="question-score">Skóre príkladu: 1 000</span>
+        <span id="level-live-score">Skóre levelu: 0</span>
+      </div>
+    </section>
+
+    <section id="level-screen" class="panel hidden">
+      <h1 id="level-title">Level dokončený!</h1>
+      <p id="level-total"></p>
+      <h2>Skóre za každý príklad</h2>
+      <div id="question-results" class="score-grid"></div>
+      <h2>Osobný rekord v leveli</h2>
+      <p id="level-best-label"></p>
+      <p id="level-total-saved-label" class="muted"></p>
+      <div class="actions">
+        <button type="button" id="level-home-btn" class="secondary home-btn" aria-label="Domov">
+          <span class="home-icon" aria-hidden="true">⌂</span>
+          <span>Domov</span>
+        </button>
+        <button type="button" id="repeat-btn" class="secondary">↻ Opakovať level</button>
+        <button type="button" id="next-btn">Pokračovať ďalej →</button>
+      </div>
+    </section>
+
+    <section id="end-screen" class="panel hidden">
+      <h1>🎉 Dokončil si všetkých 10 levelov!</h1>
+      <p id="final-message"></p>
+      <h2>Tvoje skóre podľa levelov</h2>
+      <div id="final-scores" class="score-grid"></div>
+      <h2>🏆 Leaderboard</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>Prezývka</th>
+              <th>Celkové skóre</th>
+            </tr>
+          </thead>
+          <tbody id="end-leaderboard"></tbody>
+        </table>
+      </div>
+      <button type="button" id="end-home-btn" class="secondary home-btn" aria-label="Domov">
+        <span class="home-icon" aria-hidden="true">⌂</span>
+        <span>Domov</span>
+      </button>
+    </section>
+
+    <footer>Rýchly počtár · 10 matematických levelov · v5</footer>
+  </main>
+
+  <script src="game.js"></script>
+</body>
+</html>
